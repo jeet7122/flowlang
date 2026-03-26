@@ -18,17 +18,23 @@ public class FlowInterpreter implements Visitor {
     @Override
     public void visit(RouteNode node) {
         System.out.println("Route: " + node.getMethod() + " " + node.getPath());
-        for (Node stmt : node.getBody()) stmt.accept(this);
+        try{
+            for(Node stmt : node.getBody()) stmt.accept(this);
+        }catch (ReturnValue rv) {
+            System.out.println("Response: " + rv.getValue());
+        }
     }
 
     @Override
     public void visit(PrintNode node) {
-        System.out.println(node.getMessage());
+        Object value = evaluate(node.getMessage());
+        System.out.println(value);
     }
 
     @Override
     public void visit(ReturnNode node) {
-        System.out.println("Return: " + node.getValue());
+        Object value = evaluate(node.getValue());
+        throw new ReturnValue(value);
     }
 
     @Override
@@ -40,5 +46,32 @@ public class FlowInterpreter implements Visitor {
     @Override
     public void visit(ProgramNode node) {
         for (Node stmt : node.getStatements()) stmt.accept(this);
+    }
+
+    @Override
+    public void visit(StringLiteralNode node) {
+
+    }
+
+    @Override
+    public void visit(IdentifierNode node) {
+
+    }
+
+    @Override
+    public void visit(LetNode node) {
+        Object value = evaluate(node.getValue());
+        context.set(node.getVariable(), value);
+    }
+
+    private Object evaluate(ExpressionNode node){
+        if (node instanceof StringLiteralNode str) return str.getValue();
+        if (node instanceof IdentifierNode id) {
+            if (!context.has(id.getName())){
+                throw new RuntimeException("Undefined Variable" + id.getName());
+            }
+            return context.get(id.getName());
+        }
+        throw new RuntimeException("Unknown expression type: " + node);
     }
 }

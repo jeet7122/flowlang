@@ -8,4 +8,7 @@ public interface Visitor {
     void visit(ReturnNode node);
     void visit(EventNode node);
     void visit(ProgramNode node);
+    void visit(StringLiteralNode node);
+    void visit(IdentifierNode node);
+    void visit(LetNode node);
 }

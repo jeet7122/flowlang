@@ -30,6 +30,16 @@ public interface FlowLangListener extends ParseTreeListener {
 	 */
 	void exitStatement(FlowLangParser.StatementContext ctx);
 	/**
+	 * Enter a parse tree produced by {@link FlowLangParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void enterExpression(FlowLangParser.ExpressionContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link FlowLangParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void exitExpression(FlowLangParser.ExpressionContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link FlowLangParser#printStmt}.
 	 * @param ctx the parse tree
 	 */
@@ -79,4 +89,14 @@ public interface FlowLangListener extends ParseTreeListener {
 	 * @param ctx the parse tree
 	 */
 	void exitBlock(FlowLangParser.BlockContext ctx);
+	/**
+	 * Enter a parse tree produced by {@link FlowLangParser#letStmt}.
+	 * @param ctx the parse tree
+	 */
+	void enterLetStmt(FlowLangParser.LetStmtContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link FlowLangParser#letStmt}.
+	 * @param ctx the parse tree
+	 */
+	void exitLetStmt(FlowLangParser.LetStmtContext ctx);
 }

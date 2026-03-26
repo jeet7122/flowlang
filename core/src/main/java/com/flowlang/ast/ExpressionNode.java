@@ -1,4 +1,4 @@
 package com.flowlang.ast;
 
-public class ExpressionNode {
+public abstract class ExpressionNode extends Node {
 }

@@ -25,6 +25,12 @@ public interface FlowLangVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitStatement(FlowLangParser.StatementContext ctx);
 	/**
+	 * Visit a parse tree produced by {@link FlowLangParser#expression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitExpression(FlowLangParser.ExpressionContext ctx);
+	/**
 	 * Visit a parse tree produced by {@link FlowLangParser#printStmt}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
@@ -54,4 +60,10 @@ public interface FlowLangVisitor<T> extends ParseTreeVisitor<T> {
 	 * @return the visitor result
 	 */
 	T visitBlock(FlowLangParser.BlockContext ctx);
+	/**
+	 * Visit a parse tree produced by {@link FlowLangParser#letStmt}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitLetStmt(FlowLangParser.LetStmtContext ctx);
 }

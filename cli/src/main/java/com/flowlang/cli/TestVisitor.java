@@ -36,4 +36,19 @@ public class TestVisitor implements Visitor {
             stmt.accept(this);
         }
     }
+
+    @Override
+    public void visit(StringLiteralNode node) {
+
+    }
+
+    @Override
+    public void visit(IdentifierNode node) {
+
+    }
+
+    @Override
+    public void visit(LetNode node) {
+
+    }
 }

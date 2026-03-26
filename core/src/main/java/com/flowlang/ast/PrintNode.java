@@ -4,13 +4,13 @@ import com.flowlang.visitor.Visitor;
 
 public class PrintNode extends Node{
 
-    private final String message;
+    private final ExpressionNode message;
 
-    public PrintNode(String message) {
+    public PrintNode(ExpressionNode message) {
         this.message = message;
     }
 
-    public String getMessage() {
+    public ExpressionNode getMessage() {
         return message;
     }
 

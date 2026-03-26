@@ -43,6 +43,18 @@ public class FlowLangBaseListener implements FlowLangListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
+	@Override public void enterExpression(FlowLangParser.ExpressionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitExpression(FlowLangParser.ExpressionContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
 	@Override public void enterPrintStmt(FlowLangParser.PrintStmtContext ctx) { }
 	/**
 	 * {@inheritDoc}
@@ -98,6 +110,18 @@ public class FlowLangBaseListener implements FlowLangListener {
 	 * <p>The default implementation does nothing.</p>
 	 */
 	@Override public void exitBlock(FlowLangParser.BlockContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void enterLetStmt(FlowLangParser.LetStmtContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitLetStmt(FlowLangParser.LetStmtContext ctx) { }
 
 	/**
 	 * {@inheritDoc}

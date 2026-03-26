@@ -4,13 +4,13 @@ import com.flowlang.visitor.Visitor;
 
 public class ReturnNode extends Node{
 
-    private final String value;
+    private final ExpressionNode value;
 
-    public ReturnNode(String value) {
+    public ReturnNode(ExpressionNode value) {
         this.value = value;
     }
 
-    public String getValue() {
+    public ExpressionNode getValue() {
         return value;
     }
 

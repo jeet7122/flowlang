@@ -1,10 +1,13 @@
+com\flowlang\parser\FlowLangParser$ExpressionContext.class
 com\flowlang\parser\FlowLangParser.class
+com\flowlang\parser\FlowLangParser$LetStmtContext.class
 com\flowlang\parser\FlowLangVisitor.class
 com\flowlang\parser\FlowLangLexer.class
 com\flowlang\parser\FlowLangParser$PrintStmtContext.class
 com\flowlang\parser\FlowLangBaseVisitor.class
 com\flowlang\parser\FlowLangListener.class
 com\flowlang\parser\FlowLangBaseListener.class
+com\flowlang\parser\ParserService.class
 com\flowlang\parser\FlowLangParser$StatementContext.class
 com\flowlang\parser\ASTBuilder.class
 com\flowlang\Parser.class

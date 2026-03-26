@@ -18,16 +18,29 @@ public class ASTBuilder extends com.flowlang.parser.FlowLangBaseVisitor<Node> {
     }
 
     @Override
+    public Node visitExpression(com.flowlang.parser.FlowLangParser.ExpressionContext ctx) {
+        if (ctx.STRING() != null) return new StringLiteralNode(stripQuotes(ctx.STRING().getText()));
+        if (ctx.IDENTIFIER() != null) return new IdentifierNode(ctx.IDENTIFIER().getText());
+        throw new RuntimeException("Unknown Expression: " + ctx.getText());
+    }
+
+    @Override
     public Node visitPrintStmt(com.flowlang.parser.FlowLangParser.PrintStmtContext ctx){
-        String text = stripQuotes(ctx.STRING().getText());
-        return new PrintNode(text);
+        ExpressionNode expNode = (ExpressionNode) visit(ctx.expression());
+        return new PrintNode(expNode);
     }
 
 
     @Override
     public Node visitReturnStmt(com.flowlang.parser.FlowLangParser.ReturnStmtContext ctx){
-        String text = stripQuotes(ctx.STRING().getText());
-        return new ReturnNode(text);
+        ExpressionNode expNode = (ExpressionNode) visit(ctx.expression());
+        return new ReturnNode(expNode);
+    }
+
+    public Node visitLetStmt(com.flowlang.parser.FlowLangParser.LetStmtContext ctx){
+        String variable = ctx.IDENTIFIER().getText();
+        ExpressionNode value = (ExpressionNode) visit(ctx.expression());
+        return new LetNode(variable, value);
     }
 
 
@@ -57,6 +70,7 @@ public class ASTBuilder extends com.flowlang.parser.FlowLangBaseVisitor<Node> {
     }
 
     private String stripQuotes(String str) {
+        if (str.length() < 2) return str;
         return str.substring(1, str.length() - 1);
     }
 }

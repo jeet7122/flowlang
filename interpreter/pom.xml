@@ -14,6 +14,11 @@
     <dependencies>
         <dependency>
             <groupId>com.flowlang</groupId>
+            <artifactId>parser</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>com.flowlang</groupId>
             <artifactId>core</artifactId>
             <version>1.0.0</version>
         </dependency>

@@ -1,0 +1,17 @@
+T__0=1
+T__1=2
+PRINT=3
+RETURN=4
+ROUTE=5
+EVENT=6
+METHOD=7
+PATH=8
+IDENTIFIER=9
+STRING=10
+WS=11
+'{'=1
+'}'=2
+'print'=3
+'return'=4
+'route'=5
+'event'=6

@@ -64,13 +64,36 @@ public class FlowInterpreter implements Visitor {
         context.set(node.getVariable(), value);
     }
 
+    @Override
+    public void visit(BinaryExpressionNode node) {
+
+    }
+
+    @Override
+    public void visit(NumberLiteralNode node) {
+
+    }
+
     private Object evaluate(ExpressionNode node){
-        if (node instanceof StringLiteralNode str) return str.getValue();
+        if (node instanceof StringLiteralNode s) return s.getValue();
+        if (node instanceof NumberLiteralNode n) return n.getValue();
         if (node instanceof IdentifierNode id) {
             if (!context.has(id.getName())){
                 throw new RuntimeException("Undefined Variable" + id.getName());
             }
             return context.get(id.getName());
+        }
+        if (node instanceof BinaryExpressionNode bin){
+            Object left = evaluate(bin.getLeft());
+            Object right = evaluate(bin.getRight());
+
+            if (left instanceof String || right instanceof String){
+                return String.valueOf(left) + String.valueOf(right);
+            }
+            if (left instanceof Integer l && right instanceof Integer r){
+                return l + r;
+            }
+            throw new RuntimeException("Invalid operands for +");
         }
         throw new RuntimeException("Unknown expression type: " + node);
     }

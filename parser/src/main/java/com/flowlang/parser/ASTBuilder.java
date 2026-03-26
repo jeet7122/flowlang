@@ -17,11 +17,28 @@ public class ASTBuilder extends com.flowlang.parser.FlowLangBaseVisitor<Node> {
         return new ProgramNode(statements);
     }
 
+
     @Override
-    public Node visitExpression(com.flowlang.parser.FlowLangParser.ExpressionContext ctx) {
-        if (ctx.STRING() != null) return new StringLiteralNode(stripQuotes(ctx.STRING().getText()));
-        if (ctx.IDENTIFIER() != null) return new IdentifierNode(ctx.IDENTIFIER().getText());
-        throw new RuntimeException("Unknown Expression: " + ctx.getText());
+    public Node visitStringExpr(com.flowlang.parser.FlowLangParser.StringExprContext ctx){
+        return new StringLiteralNode(stripQuotes(ctx.STRING().getText()));
+    }
+
+    @Override
+    public Node visitNumberExpr(com.flowlang.parser.FlowLangParser.NumberExprContext ctx){
+        return new NumberLiteralNode(Integer.parseInt(ctx.NUMBER().getText()));
+    }
+
+    @Override
+    public Node visitIdentifierExpr(com.flowlang.parser.FlowLangParser.IdentifierExprContext ctx){
+        return new IdentifierNode(ctx.IDENTIFIER().getText());
+    }
+
+    @Override
+    public Node visitAdditionExpr(com.flowlang.parser.FlowLangParser.AdditionExprContext ctx){
+        ExpressionNode left = (ExpressionNode) visit(ctx.expression(0));
+        ExpressionNode right = (ExpressionNode) visit(ctx.expression(1));
+
+        return new BinaryExpressionNode(left, "+", right);
     }
 
     @Override

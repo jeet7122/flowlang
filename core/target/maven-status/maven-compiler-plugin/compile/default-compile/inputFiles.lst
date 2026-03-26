@@ -1,8 +1,10 @@
+C:\Users\jeett\Desktop\flowlang\core\src\main\java\com\flowlang\ast\BinaryExpressionNode.java
 C:\Users\jeett\Desktop\flowlang\core\src\main\java\com\flowlang\ast\EventNode.java
 C:\Users\jeett\Desktop\flowlang\core\src\main\java\com\flowlang\ast\ExpressionNode.java
 C:\Users\jeett\Desktop\flowlang\core\src\main\java\com\flowlang\ast\IdentifierNode.java
 C:\Users\jeett\Desktop\flowlang\core\src\main\java\com\flowlang\ast\LetNode.java
 C:\Users\jeett\Desktop\flowlang\core\src\main\java\com\flowlang\ast\Node.java
+C:\Users\jeett\Desktop\flowlang\core\src\main\java\com\flowlang\ast\NumberLiteralNode.java
 C:\Users\jeett\Desktop\flowlang\core\src\main\java\com\flowlang\ast\PrintNode.java
 C:\Users\jeett\Desktop\flowlang\core\src\main\java\com\flowlang\ast\ProgramNode.java
 C:\Users\jeett\Desktop\flowlang\core\src\main\java\com\flowlang\ast\ReturnNode.java

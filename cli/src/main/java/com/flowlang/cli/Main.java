@@ -10,12 +10,9 @@ public class Main {
     public static void main(String[] args) {
 
         String code = """
-            let name = "Jeet"
-            print name     
-            route GET /hello {
-            let msg = "Hi"
-            return msg
-         }
+           let left = 20
+           let age = 20
+           print left + age
         """;
 
         FlowEngine engine = new FlowEngine(new ParserService(), new FlowInterpreter(new ExecutionContext()));

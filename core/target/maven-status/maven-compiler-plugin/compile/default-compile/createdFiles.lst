@@ -1,11 +1,13 @@
 com\flowlang\ast\PrintNode.class
 com\flowlang\ast\Node.class
+com\flowlang\ast\IdentifierNode.class
+com\flowlang\ast\LetNode.class
+com\flowlang\ast\ProgramNode.class
+com\flowlang\ast\NumberLiteralNode.class
+com\flowlang\ast\BinaryExpressionNode.class
 com\flowlang\ast\RouteNode.class
 com\flowlang\visitor\Visitor.class
 com\flowlang\ast\ReturnNode.class
 com\flowlang\ast\StringLiteralNode.class
-com\flowlang\ast\IdentifierNode.class
-com\flowlang\ast\LetNode.class
-com\flowlang\ast\ProgramNode.class
 com\flowlang\ast\ExpressionNode.class
 com\flowlang\ast\EventNode.class

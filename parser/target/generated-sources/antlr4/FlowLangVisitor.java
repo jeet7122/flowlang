@@ -25,11 +25,33 @@ public interface FlowLangVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitStatement(FlowLangParser.StatementContext ctx);
 	/**
-	 * Visit a parse tree produced by {@link FlowLangParser#expression}.
+	 * Visit a parse tree produced by the {@code stringExpr}
+	 * labeled alternative in {@link FlowLangParser#expression}.
 	 * @param ctx the parse tree
 	 * @return the visitor result
 	 */
-	T visitExpression(FlowLangParser.ExpressionContext ctx);
+	T visitStringExpr(FlowLangParser.StringExprContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code additionExpr}
+	 * labeled alternative in {@link FlowLangParser#expression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitAdditionExpr(FlowLangParser.AdditionExprContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code numberExpr}
+	 * labeled alternative in {@link FlowLangParser#expression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitNumberExpr(FlowLangParser.NumberExprContext ctx);
+	/**
+	 * Visit a parse tree produced by the {@code identifierExpr}
+	 * labeled alternative in {@link FlowLangParser#expression}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitIdentifierExpr(FlowLangParser.IdentifierExprContext ctx);
 	/**
 	 * Visit a parse tree produced by {@link FlowLangParser#printStmt}.
 	 * @param ctx the parse tree

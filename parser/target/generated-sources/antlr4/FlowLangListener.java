@@ -30,15 +30,53 @@ public interface FlowLangListener extends ParseTreeListener {
 	 */
 	void exitStatement(FlowLangParser.StatementContext ctx);
 	/**
-	 * Enter a parse tree produced by {@link FlowLangParser#expression}.
+	 * Enter a parse tree produced by the {@code stringExpr}
+	 * labeled alternative in {@link FlowLangParser#expression}.
 	 * @param ctx the parse tree
 	 */
-	void enterExpression(FlowLangParser.ExpressionContext ctx);
+	void enterStringExpr(FlowLangParser.StringExprContext ctx);
 	/**
-	 * Exit a parse tree produced by {@link FlowLangParser#expression}.
+	 * Exit a parse tree produced by the {@code stringExpr}
+	 * labeled alternative in {@link FlowLangParser#expression}.
 	 * @param ctx the parse tree
 	 */
-	void exitExpression(FlowLangParser.ExpressionContext ctx);
+	void exitStringExpr(FlowLangParser.StringExprContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code additionExpr}
+	 * labeled alternative in {@link FlowLangParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void enterAdditionExpr(FlowLangParser.AdditionExprContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code additionExpr}
+	 * labeled alternative in {@link FlowLangParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void exitAdditionExpr(FlowLangParser.AdditionExprContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code numberExpr}
+	 * labeled alternative in {@link FlowLangParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void enterNumberExpr(FlowLangParser.NumberExprContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code numberExpr}
+	 * labeled alternative in {@link FlowLangParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void exitNumberExpr(FlowLangParser.NumberExprContext ctx);
+	/**
+	 * Enter a parse tree produced by the {@code identifierExpr}
+	 * labeled alternative in {@link FlowLangParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void enterIdentifierExpr(FlowLangParser.IdentifierExprContext ctx);
+	/**
+	 * Exit a parse tree produced by the {@code identifierExpr}
+	 * labeled alternative in {@link FlowLangParser#expression}.
+	 * @param ctx the parse tree
+	 */
+	void exitIdentifierExpr(FlowLangParser.IdentifierExprContext ctx);
 	/**
 	 * Enter a parse tree produced by {@link FlowLangParser#printStmt}.
 	 * @param ctx the parse tree

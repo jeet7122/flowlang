@@ -21,8 +21,12 @@ statement
     ;
 
 
-expression : STRING | IDENTIFIER;
-
+expression
+    : expression '+' expression   # additionExpr
+    | STRING                      # stringExpr
+    | NUMBER                      # numberExpr
+    | IDENTIFIER                  # identifierExpr
+    ;
 printStmt: PRINT expression;
 
 returnStmt: RETURN expression;
@@ -44,3 +48,5 @@ IDENTIFIER: [a-zA-Z_][a-zA-Z0-9_]*;
 STRING: '"' (~["\r\n])* '"';
 
 WS: [ \t\r\n]+ -> skip;
+
+NUMBER: [0-9]+;

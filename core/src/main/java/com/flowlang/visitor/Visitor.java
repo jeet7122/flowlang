@@ -11,4 +11,6 @@ public interface Visitor {
     void visit(StringLiteralNode node);
     void visit(IdentifierNode node);
     void visit(LetNode node);
+    void visit(BinaryExpressionNode node);
+    void visit(NumberLiteralNode node);
 }

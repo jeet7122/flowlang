@@ -51,4 +51,14 @@ public class TestVisitor implements Visitor {
     public void visit(LetNode node) {
 
     }
+
+    @Override
+    public void visit(BinaryExpressionNode node) {
+
+    }
+
+    @Override
+    public void visit(NumberLiteralNode node) {
+
+    }
 }

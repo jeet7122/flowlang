@@ -10,23 +10,30 @@ PRINT: 'print';
 RETURN: 'return';
 ROUTE: 'route';
 EVENT: 'event';
+LET: 'let';
 
 statement
     : printStmt
     | returnStmt
     | routeStmt
     | eventStmt
+    | letStmt
     ;
 
-printStmt: PRINT STRING;
 
-returnStmt: RETURN STRING;
+expression : STRING | IDENTIFIER;
+
+printStmt: PRINT expression;
+
+returnStmt: RETURN expression;
 
 routeStmt: ROUTE METHOD PATH block;
 
 eventStmt: EVENT IDENTIFIER block;
 
 block: '{' statement* '}';
+
+letStmt: LET IDENTIFIER '=' expression;
 
 METHOD: 'GET' | 'POST' | 'PUT' | 'DELETE';
 

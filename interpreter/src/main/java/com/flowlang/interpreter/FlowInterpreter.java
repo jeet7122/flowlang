@@ -5,6 +5,12 @@ import com.flowlang.visitor.Visitor;
 
 public class FlowInterpreter implements Visitor {
 
+    private final ExecutionContext context;
+
+    public FlowInterpreter(ExecutionContext context) {
+        this.context = context;
+    }
+
     public void accept(Node node){
         node.accept(this);
     }

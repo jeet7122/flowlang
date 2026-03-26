@@ -2,6 +2,7 @@ package com.flowlang.cli;
 
 
 import com.flowlang.engine.FlowEngine;
+import com.flowlang.interpreter.ExecutionContext;
 import com.flowlang.interpreter.FlowInterpreter;
 import com.flowlang.parser.ParserService;
 
@@ -10,7 +11,8 @@ public class Main {
 
         String code = """
             route GET /hello {
-              print "Hi"
+              let x = "Hi"
+              print x
               return "Done"
             }
 
@@ -19,7 +21,7 @@ public class Main {
             }
         """;
 
-        FlowEngine engine = new FlowEngine(new ParserService(), new FlowInterpreter());
+        FlowEngine engine = new FlowEngine(new ParserService(), new FlowInterpreter(new ExecutionContext()));
         engine.execute(code);
     }
 }

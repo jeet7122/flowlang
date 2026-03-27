@@ -13,4 +13,5 @@ public interface Visitor {
     void visit(LetNode node);
     void visit(BinaryExpressionNode node);
     void visit(NumberLiteralNode node);
+    void visit(AssignmentNode node);
 }

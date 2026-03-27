@@ -91,6 +91,18 @@ public class FlowLangBaseListener implements FlowLangListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
+	@Override public void enterAssignmentStmt(FlowLangParser.AssignmentStmtContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
+	@Override public void exitAssignmentStmt(FlowLangParser.AssignmentStmtContext ctx) { }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation does nothing.</p>
+	 */
 	@Override public void enterPrintStmt(FlowLangParser.PrintStmtContext ctx) { }
 	/**
 	 * {@inheritDoc}

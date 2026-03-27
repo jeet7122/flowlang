@@ -18,6 +18,7 @@ statement
     | routeStmt
     | eventStmt
     | letStmt
+    | assignmentStmt
     ;
 
 
@@ -27,6 +28,9 @@ expression
     | NUMBER                      # numberExpr
     | IDENTIFIER                  # identifierExpr
     ;
+
+assignmentStmt: IDENTIFIER '=' expression;
+
 printStmt: PRINT expression;
 
 returnStmt: RETURN expression;

@@ -86,6 +86,16 @@ public class ASTBuilder extends com.flowlang.parser.FlowLangBaseVisitor<Node> {
         return new EventNode(eventName, body);
     }
 
+
+    @Override
+    public Node visitAssignmentStmt(com.flowlang.parser.FlowLangParser.AssignmentStmtContext ctx){
+        String var = ctx.IDENTIFIER().getText();
+        ExpressionNode value  = (ExpressionNode) visit(ctx.expression());
+
+        return new AssignmentNode(var,value);
+    }
+
+
     private String stripQuotes(String str) {
         if (str.length() < 2) return str;
         return str.substring(1, str.length() - 1);

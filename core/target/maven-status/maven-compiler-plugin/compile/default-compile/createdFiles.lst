@@ -9,5 +9,6 @@ com\flowlang\ast\RouteNode.class
 com\flowlang\visitor\Visitor.class
 com\flowlang\ast\ReturnNode.class
 com\flowlang\ast\StringLiteralNode.class
+com\flowlang\ast\AssignmentNode.class
 com\flowlang\ast\ExpressionNode.class
 com\flowlang\ast\EventNode.class

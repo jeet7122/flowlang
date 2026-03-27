@@ -11,7 +11,7 @@ public class Main {
 
         String code = """
            let left = 20
-           let age = 20
+           let age = 60
            print left + age
         """;
 

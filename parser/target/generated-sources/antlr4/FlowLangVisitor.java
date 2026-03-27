@@ -53,6 +53,12 @@ public interface FlowLangVisitor<T> extends ParseTreeVisitor<T> {
 	 */
 	T visitIdentifierExpr(FlowLangParser.IdentifierExprContext ctx);
 	/**
+	 * Visit a parse tree produced by {@link FlowLangParser#assignmentStmt}.
+	 * @param ctx the parse tree
+	 * @return the visitor result
+	 */
+	T visitAssignmentStmt(FlowLangParser.AssignmentStmtContext ctx);
+	/**
 	 * Visit a parse tree produced by {@link FlowLangParser#printStmt}.
 	 * @param ctx the parse tree
 	 * @return the visitor result

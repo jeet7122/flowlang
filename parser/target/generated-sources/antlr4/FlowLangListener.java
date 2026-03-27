@@ -78,6 +78,16 @@ public interface FlowLangListener extends ParseTreeListener {
 	 */
 	void exitIdentifierExpr(FlowLangParser.IdentifierExprContext ctx);
 	/**
+	 * Enter a parse tree produced by {@link FlowLangParser#assignmentStmt}.
+	 * @param ctx the parse tree
+	 */
+	void enterAssignmentStmt(FlowLangParser.AssignmentStmtContext ctx);
+	/**
+	 * Exit a parse tree produced by {@link FlowLangParser#assignmentStmt}.
+	 * @param ctx the parse tree
+	 */
+	void exitAssignmentStmt(FlowLangParser.AssignmentStmtContext ctx);
+	/**
 	 * Enter a parse tree produced by {@link FlowLangParser#printStmt}.
 	 * @param ctx the parse tree
 	 */

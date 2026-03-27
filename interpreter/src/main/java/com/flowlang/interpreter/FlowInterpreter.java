@@ -60,6 +60,9 @@ public class FlowInterpreter implements Visitor {
 
     @Override
     public void visit(LetNode node) {
+        if (context.has(node.getVariable())){
+            throw new RuntimeException("Variable already exists: " + node.getVariable());
+        }
         Object value = evaluate(node.getValue());
         context.set(node.getVariable(), value);
     }
@@ -72,6 +75,15 @@ public class FlowInterpreter implements Visitor {
     @Override
     public void visit(NumberLiteralNode node) {
 
+    }
+
+    @Override
+    public void visit(AssignmentNode node) {
+        if (!context.has(node.getVariable())){
+            throw new RuntimeException("Variable not defined: " + node.getVariable());
+        }
+        Object value = evaluate(node.getValue());
+        context.set(node.getVariable(), value);
     }
 
     private Object evaluate(ExpressionNode node){

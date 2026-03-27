@@ -61,4 +61,9 @@ public class TestVisitor implements Visitor {
     public void visit(NumberLiteralNode node) {
 
     }
+
+    @Override
+    public void visit(AssignmentNode node) {
+
+    }
 }
